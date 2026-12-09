@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Twin Cities Restaurants</h1>
+
+{% if restaurants %}
+
+    {% for restaurant in restaurants %}
+
+        <article>
+            <h2>{{ restaurant.name }}</h2>
+
+            <p><strong>Cuisine:</strong> {{ restaurant.cuisine }}</p>
+
+            <p><strong>Address:</strong> {{ restaurant.address }}</p>
+
+            <p>{{ restaurant.description }}</p>
+
+            <a href="{{ url_for(
+                'restaurant_detail',
+                restaurant_id=restaurant.id
+            ) }}">
+                View Restaurant
+            </a>
+        </article>
+
+        <hr>
+
+    {% endfor %}
+
+{% else %}
+
+    <p>No restaurants have been added yet.</p>
+
+{% endif %}
+
+{% endblock %}

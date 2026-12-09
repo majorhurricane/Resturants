@@ -3,10 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Twin Cities Resturants</title>
 </head>
 <body>
-    
+    <nav>
+    <a href="{{ url_for('home') }}">Home</a>
+    |
+    <a href="{{ url_for('restaurants') }}">Restaurants</a>
+    |
+    <a href="{{ url_for('add_restaurant') }}">Add Restaurant</a>
+    <a href="{{ url_for('restaurants') }}">
+    Back to Restaurants
+</a>
+</nav>
+
+<hr>
     {% block content %}
     {% endblock content %}
 </body>
