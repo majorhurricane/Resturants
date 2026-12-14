@@ -1,6 +1,47 @@
 {% extends "base.html" %}
-{% block title %} Home {% endblock %}
+{% block title %} Home | Twin Cities Eats {% endblock %}
+
 {% block content %}
-<h2>test</h2>
+<section class="hero">
+    
+    <span class="hero-subtitle">Explore Minneapolis and St Paul Resturants</span>
+    
+    <a class="button" href="{{ url_for('restaurants') }}">Explore Restaurants</a>
+</section>
+<section class="home-features">
+
+    <article class="feature-card">
+
+        <h2>Discover</h2>
+
+        <a href="{{ url_for('restaurants') }}">Browse Restaurants</a>
+
+    </article>
+
+    <article class="feature-card">
+
+        <h2>Rate and Review</h2>
+
+        <a href="{{ url_for('restaurants') }}">Explore Reviews</a>
+
+    </article>
+
+    <article class="feature-card">
+
+
+        <h2>Join the Community</h2>
+
+        {% if current_user.is_authenticated %}
+
+            <a href="{{ url_for('profile') }}">My Profile</a>
+
+        {% else %}
+
+            <a href="{{ url_for('security.register') }}">Create an Account</a>
+
+        {% endif %}
+
+    </article>
+</section>
 
 {% endblock %}

@@ -1,24 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Twin Cities Resturants</title>
+    
+    <title>{% block title %} Twin Cities Resturants {% endblock %}</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body>
-    <nav>
-    <a href="{{ url_for('home') }}">Home</a>
-    |
-    <a href="{{ url_for('restaurants') }}">Restaurants</a>
-    |
-    <a href="{{ url_for('add_restaurant') }}">Add Restaurant</a>
-    <a href="{{ url_for('restaurants') }}">
-    Back to Restaurants
-</a>
-</nav>
 
-<hr>
+<body>
+    
+    <header class="site-header">
+        <nav class="navbar">
+            <a class="brand" href="{{ url_for ('home') }}">Twin City Eats</a>
+
+            <div class="nav-links">
+                <a href="{{ url_for('home') }}">Home</a> |
+                <a href="{{ url_for('restaurants') }}">Restaurants</a> |
+                
+                {% if current_user.is_authenticated %}
+                    {% if current_user.has_role("admin") %}
+                        <a href="{{ url_for('add_restaurant') }}">Add Restaurant</a> |
+                        
+                        {% endif %}
+
+                        <a href="{{ url_for('profile') }}">My Profile</a> |
+                        <form method="POST" action="{{ url_for('security.logout') }}">
+                            <button class="button" type="submit">Logout</button>
+                        </form>
+
+                    {% else %}
+
+                        <a href="{{ url_for('security.login') }}">
+                            Login
+                        </a> |
+
+                        <a class="button" href="{{ url_for('security.register') }}">Register</a>
+
+                    {% endif %}
+            </div>
+        </nav>
+    </header>
+<main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% for category, message in messages %}
+
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+
+        {% endfor %}
+
+    {% endwith %}
+
     {% block content %}
     {% endblock content %}
+</main>
+
 </body>
+
 </html>

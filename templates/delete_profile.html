@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Delete Account</h1>
+
+<p>
+    Warning: Deleting your account will permanently
+    remove your account and all your restaurant reviews.
+</p>
+
+<p>This action cannot be undone.</p>
+
+<form method="POST">
+
+    <div>
+        <label for="password">Confirm Your Password</label>
+
+        <input
+            type="password"
+            id="password"
+            name="password"
+            required
+        >
+    </div>
+
+    <button class="button" type="submit">Permanently Delete Account</button>
+
+</form>
+
+<p>
+    <a href="{{ url_for('profile') }}">Cancel</a>
+</p>
+
+{% endblock %}

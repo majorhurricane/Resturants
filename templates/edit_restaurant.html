@@ -47,17 +47,12 @@
         >{{ restaurant.description or '' }}</textarea>
     </div>
 
-    <button type="submit">Save Changes</button>
+    <button class="button" type="submit">Save Changes</button>
 
 </form>
 
 <p>
-    <a href="{{ url_for(
-        'restaurant_detail',
-        restaurant_id=restaurant.id
-    ) }}">
-        Cancel
-    </a>
+    <a href="{{ url_for('restaurant_detail', restaurant_id=restaurant.id) }}">Cancel</a>
 </p>
 
 {% endblock %}

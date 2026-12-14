@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>My Profile</h1>
+
+<section>
+
+    <h2>Account Information</h2>
+
+    <p><strong>User ID:</strong> {{ user.id }}</p>
+
+    <p><strong>Email:</strong> {{ user.email }}</p>
+
+    <p><strong>Total Reviews:</strong> {{ reviews | length }}</p>
+
+</section>
+
+<hr>
+
+<section>
+
+    <h2>My Reviews</h2>
+
+    {% for review in reviews %}
+
+        <article>
+
+            <h3>{{ review.restaurant.name }}</h3>
+
+            <p><strong>Rating:</strong> {{ review.rating }}/5</p>
+
+            <p>{{ review.content }}</p>
+
+            <p>{{ review.created_at.strftime('%B %d, %Y') }}</p>
+
+            <a href="{{ url_for('restaurant_detail', restaurant_id=review.restaurant_id) }}">View Restaurant</a>
+
+            <p>
+    <a href="{{ url_for('edit_profile') }}">Edit Profile</a>
+</p>
+
+<p>
+    <a href="{{ url_for('delete_profile') }}">Delete Account</a>
+</p>
+
+            <a href="{{ url_for('edit_review', review_id=review.id) }}">Edit Review</a>
+
+        </article>
+
+        <hr>
+
+    {% else %}
+
+        <p>You have not submitted any reviews yet.</p>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}
